@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Verificación de Camas</title>
+    <style>
+        /* --- Estilos Generales --- */
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: #f4f7fc;
+            margin: 0;
+            padding: 10px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1300px;
+            width: 100%;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            padding: 15px 15px 20px;
+        }
+        h1 {
+            color: #1a3b5d;
+            border-bottom: 3px solid #2a7de1;
+            padding-bottom: 10px;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        h1 small {
+            font-size: 0.6rem;
+            font-weight: normal;
+            color: #555;
+            margin-left: auto;
+        }
+        .status-bar {
+            background: #eef3fa;
+            padding: 8px 12px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 0.85rem;
+        }
+        .status-online {
+            color: #27ae60;
+            font-weight: 600;
+        }
+        .status-offline {
+            color: #c0392b;
+            font-weight: 600;
+        }
+        .sync-btn {
+            background: #2a7de1;
+            color: white;
+            border: none;
+            padding: 5px 14px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        .sync-btn:hover {
+            background: #1a5fb0;
+        }
+        .sync-btn:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px 20px;
+            background: #eef3fa;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            align-items: end;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .form-group label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #1f3a57;
+            letter-spacing: 0.3px;
+        }
+        .form-group input, .form-group select {
+            padding: 8px 12px;
+            border: 1px solid #bcc9db;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            background: white;
+            transition: 0.2s;
+        }
+        .form-group input:focus, .form-group select:focus {
+            border-color: #2a7de1;
+            outline: 2px solid #a0c4f7;
+        }
+        .btn-primary {
+            background: #1a5fb0;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.2s;
+            white-space: nowrap;
+        }
+        .btn-primary:hover {
+            background: #0d4a8c;
+            transform: scale(1.02);
+        }
+        .btn-secondary {
+            background: #6c7a8d;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-secondary:hover {
+            background: #4b5b6e;
+        }
+        .btn-success {
+            background: #1e8e3e;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-success:hover {
+            background: #15722f;
+            transform: scale(1.02);
+        }
+        .btn-excel {
+            background: #217346;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-excel:hover {
+            background: #165a33;
+            transform: scale(1.02);
+        }
+        .btn-danger {
+            background: #c0392b;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-danger:hover {
+            background: #a93226;
+            transform: scale(1.02);
+        }
+        .btn-warning {
+            background: #f39c12;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-warning:hover {
+            background: #d68910;
+            transform: scale(1.02);
+        }
+        .service-selector {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 12px;
+            margin: 15px 0 20px 0;
+            padding: 10px 0;
+            border-bottom: 1px solid #dde3ed;
+        }
+        .service-btn {
+            background: #e9edf3;
+            border: 2px solid transparent;
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #1f3a57;
+            position: relative;
+        }
+        .service-btn:hover {
+            background: #d0ddea;
+            transform: translateY(-2px);
+        }
+        .service-btn.active {
+            background: #1a5fb0;
+            color: white;
+            border-color: #0d3d72;
+            box-shadow: 0 3px 8px rgba(26, 95, 176, 0.3);
+        }
+        .service-btn.completado {
+            background: #27ae60;
+            color: white;
+            border-color: #1e8449;
+        }
+        .service-btn.completado::after {
+            content: " ✓";
+            font-weight: 900;
+        }
+        .service-btn.parcial {
+            background: #f39c12;
+            color: white;
+            border-color: #d68910;
+        }
+        .service-btn.parcial::after {
+            content: " ◐";
+            font-weight: 900;
+        }
+        .camas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 12px;
+            margin: 15px 0 20px 0;
+        }
+        .cama-item {
+            background: #f8faff;
+            border: 1px solid #d8e0ea;
+            border-radius: 10px;
+            padding: 12px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            transition: 0.15s;
+        }
+        .cama-item:hover {
+            border-color: #7fa4d6;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        }
+        .cama-nombre {
+            font-weight: 700;
+            color: #0c2b4a;
+            font-size: 0.95rem;
+            letter-spacing: 0.2px;
+        }
+        .cama-estado {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .cama-estado label {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+        .cama-estado input[type="radio"] {
+            accent-color: #1a5fb0;
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+        .cama-paciente {
+            margin-top: 4px;
+        }
+        .cama-paciente input {
+            width: 100%;
+            padding: 5px 8px;
+            border: 1px solid #cad3df;
+            border-radius: 6px;
+            font-size: 0.85rem;
+        }
+        .cama-paciente input:disabled {
+            background: #f0f2f5;
+            color: #555;
+        }
+        .cama-paciente input:focus {
+            border-color: #2a7de1;
+            outline: 1px solid #2a7de1;
+        }
+        .acciones {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 20px;
+            border-top: 1px solid #dde3ed;
+            padding-top: 20px;
+            flex-wrap: wrap;
+        }
+        .acciones-izquierda {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .acciones-derecha {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .resumen {
+            background: #eef3fa;
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            color: #1f3a57;
+            margin: 10px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 25px;
+            align-items: center;
+        }
+        .resumen span {
+            font-weight: 500;
+        }
+        .resumen .progreso {
+            margin-left: auto;
+            font-weight: 700;
+            color: #1a5fb0;
+        }
+        #mensaje {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            background: #dff0d8;
+            color: #1e5f2b;
+            border-left: 5px solid #2b8c4a;
+            display: none;
+        }
+        #mensaje.error {
+            background: #f8dddd;
+            color: #7a2e2e;
+            border-left-color: #b33c3c;
+        }
+        #mensaje.warning {
+            background: #fef9e7;
+            color: #7d6608;
+            border-left-color: #f1c40f;
+        }
+        footer {
+            margin-top: 25px;
+            font-size: 0.8rem;
+            color: #6c7a8d;
+            text-align: center;
+        }
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            margin-left: 5px;
+        }
+        .badge-completado {
+            background: #27ae60;
+            color: white;
+        }
+        .badge-parcial {
+            background: #f39c12;
+            color: white;
+        }
+        .badge-pendiente {
+            background: #95a5a6;
+            color: white;
+        }
+        .last-sync {
+            font-size: 0.7rem;
+            color: #6c7a8d;
+        }
+        .sincronizado {
+            color: #27ae60;
+        }
+        .no-sincronizado {
+            color: #c0392b;
+        }
+        @media (max-width: 600px) {
+            .container { padding: 15px; }
+            .form-grid { grid-template-columns: 1fr; }
+            .camas-grid { grid-template-columns: 1fr 1fr; }
+            .acciones { flex-direction: column; }
+            .resumen .progreso { margin-left: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="app">
+    <h1>
+        🏥 Verificación de Camas
+        <small>Offline</small>
+    </h1>
+
+    <!-- Barra de estado -->
+    <div class="status-bar">
+        <div>
+            <span id="statusIndicator">📶 Conectado</span>
+            <span class="last-sync" id="lastSync">Última sincronización: --</span>
+        </div>
+        <div>
+            <span id="syncStatus" class="sincronizado">✅ Sincronizado</span>
+            <button class="sync-btn" id="btnSync">🔄 Sincronizar</button>
+        </div>
+    </div>
+
+    <!-- Datos del seguimiento -->
+    <div class="form-grid">
+        <div class="form-group">
+            <label for="responsable">👤 Responsable</label>
+            <input type="text" id="responsable" placeholder="Nombre completo" required>
+        </div>
+        <div class="form-group">
+            <label for="fecha">📅 Fecha</label>
+            <input type="date" id="fecha">
+        </div>
+        <div class="form-group">
+            <label for="turno">🕒 Turno</label>
+            <select id="turno">
+                <option value="Mañana">Mañana</option>
+                <option value="Tarde">Tarde</option>
+            </select>
+        </div>
+        <div class="form-group" style="justify-content: flex-end;">
+            <button class="btn-primary" id="btnCargarServicio">📋 Cargar Servicio</button>
+        </div>
+    </div>
+
+    <!-- Progreso General -->
+    <div class="resumen" id="progresoGeneral">
+        <span>📊 Progreso del Censo:</span>
+        <span><strong id="serviciosCompletados">0</strong> de <strong id="totalServicios">9</strong> servicios completados</span>
+        <span class="progreso" id="porcentajeProgreso">0%</span>
+    </div>
+
+    <!-- Botones de servicio -->
+    <div class="service-selector" id="servicioSelector">
+        <!-- Los botones se generan con JS -->
+    </div>
+
+    <!-- Resumen del servicio actual -->
+    <div class="resumen" id="resumenServicio">
+        <span>Servicio: <strong id="nombreServicio">--</strong></span>
+        <span>Total camas: <strong id="totalCamas">0</strong></span>
+        <span>Ocupadas: <strong id="ocupadasCount">0</strong></span>
+        <span>Disponibles: <strong id="disponiblesCount">0</strong></span>
+        <span style="margin-left: auto;">
+            Estado: <span id="estadoServicio" class="badge badge-pendiente">Pendiente</span>
+        </span>
+    </div>
+
+    <!-- Grid de camas -->
+    <div id="camasContainer">
+        <p style="color: #6c7a8d; text-align: center; padding: 30px 0;">Selecciona un servicio y presiona "Cargar Servicio"</p>
+    </div>
+
+    <!-- Acciones -->
+    <div class="acciones">
+        <div class="acciones-izquierda">
+            <button class="btn-secondary" id="btnLimpiar">🗑️ Limpiar todo</button>
+            <button class="btn-warning" id="btnConfirmarServicio">✅ Confirmar Servicio</button>
+        </div>
+        <div class="acciones-derecha">
+            <button class="btn-excel" id="btnExportarExcel">📊 Exportar a Excel</button>
+            <button class="btn-success" id="btnConfirmarTodo">🎯 Confirmar Todo</button>
+        </div>
+    </div>
+
+    <!-- Mensaje de feedback -->
+    <div id="mensaje"></div>
+    <footer>Los datos se guardan localmente. Sincroniza cuando tengas internet.</footer>
+</div>
+
+<script>
+    (function() {
+        // --------------------------------------------------------------
+        // 1. DEFINICIÓN DE SERVICIOS Y CAMAS
+        // --------------------------------------------------------------
+        const SERVICIOS = [
+            { id: 1, nombre: "URGENCIAS Y CONSULTORIO ADULTOS", camas: generarCamas("EA", 1, 9).concat(generarCamas("OA", 1, 43)).concat(generarCamas("VO", 44, 140)).concat(generarCamas("VCP", 1, 59)) },
+            { id: 2, nombre: "HOSPITALIZACION ADULTOS", camas: [
+                "110 - A","110 - B","110 - C","110 - D","111 - A","111 - B","111 - C","111 - D",
+                "112 - A","112 - B","112 - C","113 - A","113 - B","113 - C","113 - D",
+                "114 - A","114 - B","114 - C","114 - D","115 - A","115 - B","115 - C","115 - D",
+                "116 - A","116 - B","116 - C","116 - D","117 - A","117 - B","117 - C","117 - D",
+                "118 - A","118 - B","118 - C","119 - A","119 - B","119 - C",
+                "120 - A","120 - B","120 - C","121","122",
+                "123 - A","123 - B","123 - C","123 - D",
+                "200 - A","200 - B","200 - C","200 - D","201 - A","201 - B","201 - C",
+                "202 - A","202 - B","202 - C","203 - A","203 - B","203 - C",
+                "204 - A","204 - B","204 - C","205 - A","205 - B","205 - C",
+                "206 - A","206 - B","206 - C","207 - A","207 - B","207 - C",
+                "208 - A","208 - B","208 - C","209 - A","209 - B","209 - C",
+                "210 - A","210 - B","210 - C","220 - A","220 - B","221 - A","221 - B",
+                "222 - A","222 - B","223 - A","223 - B","224 - A","224 - B","225","226"
+            ]},
+            { id: 3, nombre: "UCIA", camas: generarCamas("UCIA", 1, 17).concat(generarCamas("VUCIA", 18, 38)).concat(generarCamas("CUITA", 18, 38)).concat(generarCamas("VCUITA", 1, 17)) },
+            { id: 4, nombre: "URGENCIAS PEDIATRIA", camas: [
+                "EP1","EP2","VEP3","VEP4","VEP5",
+                ...generarCamas("EDA",1,9), ...generarCamas("ERA",1,10),
+                ...generarCamas("VP",1,30), ...generarCamas("OP",1,11),
+                ...generarCamas("VOP",12,68), "419C","423B"
+            ]},
+            { id: 5, nombre: "HOSPITALIZACION PEDIATRIA", camas: [
+                "401 - A","401 - B","402","403 - A","403 - B","404 - A","404 - B",
+                "405 - A","405 - B","406 - A","406 - B","406 - C","407 - A","407 - B",
+                "408","409","410","411 - A","411 - B","412","413 - A","413 - B",
+                "414 - A","414 - B","415 - A","415 - B","415 - C"
+            ]},
+            { id: 6, nombre: "UCIP", camas: generarCamas("UCIP",1,6).concat(generarCamas("VUCIP",7,9)).concat(generarCamas("INTP",1,3)).concat(generarCamas("VINTP",4,9)) },
+            { id: 7, nombre: "NEONATOS", camas: generarCamas("UCIN",1,18).concat(generarCamas("VUCIN",19,35)).concat(generarCamas("CUITE",1,20)).concat(generarCamas("VCUITE",21,35)).concat(generarCamas("CUBA",1,10)).concat(generarCamas("VCUBA",11,35)) },
+            { id: 8, nombre: "GINECOLOGIA URGENCIAS", camas: generarCamas("OG",1,10).concat(generarCamas("VG",1,40)).concat(generarCamas("VOG",11,30)) },
+            { id: 9, nombre: "GINECOLOGIA HOSP", camas: [
+                "100 - A","100 - B","100 - C","101 - A","101 - B","102 - A","102 - B",
+                "103","104","105","106 - A","106 - B","107","108 - A","108 - B","108 - C",
+                "109 - A","109 - B","110 - A","110 - B","110 - C","110 - D",
+                ...generarCamas("SP",1,6), ...generarCamas("VSP",7,12)
+            ]}
+        ];
+
+        function generarCamas(prefijo, desde, hasta) {
+            const arr = [];
+            for (let i = desde; i <= hasta; i++) {
+                arr.push(prefijo + i);
+            }
+            return arr;
+        }
+
+        // --------------------------------------------------------------
+        // 2. ESTADO DE LA APLICACIÓN
+        // --------------------------------------------------------------
+        let estadoActual = {
+            servicioSeleccionado: 1,
+            camas: {},
+            confirmados: {},
+            sincronizado: true,
+            ultimaSincronizacion: null
+        };
+
+        // Cargar estado guardado
+        function cargarEstadoGuardado() {
+            const guardado = localStorage.getItem('verificacionCamas');
+            if (guardado) {
+                try {
+                    const data = JSON.parse(guardado);
+                    estadoActual.camas = data.camas || {};
+                    estadoActual.confirmados = data.confirmados || {};
+                    estadoActual.ultimaSincronizacion = data.ultimaSincronizacion || null;
+                    estadoActual.sincronizado = data.sincronizado !== undefined ? data.sincronizado : true;
+                } catch (e) {
+                    console.error('Error al cargar datos guardados:', e);
+                }
+            }
+        }
+
+        function guardarEstado() {
+            localStorage.setItem('verificacionCamas', JSON.stringify({
+                camas: estadoActual.camas,
+                confirmados: estadoActual.confirmados,
+                ultimaSincronizacion: estadoActual.ultimaSincronizacion,
+                sincronizado: estadoActual.sincronizado
+            }));
+            actualizarEstadoSync();
+        }
+
+        // Referencias DOM
+        const dom = {
+            responsable: document.getElementById('responsable'),
+            fecha: document.getElementById('fecha'),
+            turno: document.getElementById('turno'),
+            servicioSelector: document.getElementById('servicioSelector'),
+            nombreServicio: document.getElementById('nombreServicio'),
+            totalCamas: document.getElementById('totalCamas'),
+            ocupadasCount: document.getElementById('ocupadasCount'),
+            disponiblesCount: document.getElementById('disponiblesCount'),
+            camasContainer: document.getElementById('camasContainer'),
+            mensaje: document.getElementById('mensaje'),
+            btnCargar: document.getElementById('btnCargarServicio'),
+            btnLimpiar: document.getElementById('btnLimpiar'),
+            btnConfirmarServicio: document.getElementById('btnConfirmarServicio'),
+            btnConfirmarTodo: document.getElementById('btnConfirmarTodo'),
+            btnExportarExcel: document.getElementById('btnExportarExcel'),
+            btnSync: document.getElementById('btnSync'),
+            serviciosCompletados: document.getElementById('serviciosCompletados'),
+            totalServicios: document.getElementById('totalServicios'),
+            porcentajeProgreso: document.getElementById('porcentajeProgreso'),
+            estadoServicio: document.getElementById('estadoServicio'),
+            statusIndicator: document.getElementById('statusIndicator'),
+            lastSync: document.getElementById('lastSync'),
+            syncStatus: document.getElementById('syncStatus')
+        };
+
+        // --------------------------------------------------------------
+        // 3. FUNCIONES PRINCIPALES
+        // --------------------------------------------------------------
+
+        function inicializarCamas(servicioId) {
+            const servicio = SERVICIOS.find(s => s.id === servicioId);
+            if (!servicio) return {};
+            const obj = {};
+            servicio.camas.forEach(cama => {
+                obj[cama] = { ocupada: false, paciente: '' };
+            });
+            return obj;
+        }
+
+        function obtenerEstadoCamas(servicioId) {
+            if (!estadoActual.camas[servicioId]) {
+                estadoActual.camas[servicioId] = inicializarCamas(servicioId);
+                estadoActual.sincronizado = false;
+                guardarEstado();
+            }
+            return estadoActual.camas[servicioId];
+        }
+
+        function servicioEstaConfirmado(servicioId) {
+            return estadoActual.confirmados[servicioId] === true;
+        }
+
+        function servicioTieneDatos(servicioId) {
+            const estado = estadoActual.camas[servicioId];
+            if (!estado) return false;
+            const servicio = SERVICIOS.find(s => s.id === servicioId);
+            if (!servicio) return false;
+            return servicio.camas.some(cama => {
+                const e = estado[cama];
+                return e && (e.ocupada === true || e.paciente !== '');
+            });
+        }
+
+        function actualizarProgreso() {
+            const total = SERVICIOS.length;
+            let completados = 0;
+            
+            SERVICIOS.forEach(serv => {
+                if (servicioEstaConfirmado(serv.id)) {
+                    completados++;
+                }
+            });
+
+            dom.totalServicios.textContent = total;
+            dom.serviciosCompletados.textContent = completados;
+            const porcentaje = total > 0 ? Math.round((completados / total) * 100) : 0;
+            dom.porcentajeProgreso.textContent = porcentaje + '%';
+            
+            actualizarBotonesServicios();
+            actualizarEstadoServicioActual();
+            guardarEstado();
+        }
+
+        function actualizarEstadoServicioActual() {
+            const id = estadoActual.servicioSeleccionado;
+            const confirmado = servicioEstaConfirmado(id);
+            const tieneDatos = servicioTieneDatos(id);
+            const badge = dom.estadoServicio;
+            
+            if (confirmado) {
+                badge.textContent = '✅ Completado';
+                badge.className = 'badge badge-completado';
+            } else if (tieneDatos) {
+                badge.textContent = '◐ En progreso';
+                badge.className = 'badge badge-parcial';
+            } else {
+                badge.textContent = '⏳ Pendiente';
+                badge.className = 'badge badge-pendiente';
+            }
+        }
+
+        function actualizarBotonesServicios() {
+            document.querySelectorAll('.service-btn').forEach(btn => {
+                const id = parseInt(btn.dataset.id);
+                btn.className = 'service-btn';
+                if (id === estadoActual.servicioSeleccionado) {
+                    btn.classList.add('active');
+                }
+                if (servicioEstaConfirmado(id)) {
+                    btn.classList.add('completado');
+                } else if (servicioTieneDatos(id)) {
+                    btn.classList.add('parcial');
+                }
+            });
+        }
+
+        function renderizarBotonesServicios() {
+            const container = dom.servicioSelector;
+            container.innerHTML = '';
+            SERVICIOS.forEach(serv => {
+                const btn = document.createElement('button');
+                btn.className = 'service-btn';
+                btn.textContent = serv.id + '. ' + serv.nombre;
+                btn.dataset.id = serv.id;
+                btn.addEventListener('click', function() {
+                    estadoActual.servicioSeleccionado = parseInt(this.dataset.id);
+                    cargarServicio(estadoActual.servicioSeleccionado);
+                });
+                container.appendChild(btn);
+            });
+            actualizarBotonesServicios();
+        }
+
+        // ===== FUNCIÓN CARGAR SERVICIO - CORREGIDA =====
+        function cargarServicio(servicioId) {
+            const servicio = SERVICIOS.find(s => s.id === servicioId);
+            if (!servicio) return;
+
+            if (servicioEstaConfirmado(servicioId)) {
+                mostrarMensaje('⚠️ Este servicio ya fue confirmado. Solo para revisión.', 'warning');
+            }
+
+            dom.nombreServicio.textContent = servicio.nombre;
+
+            const estadoCamas = obtenerEstadoCamas(servicioId);
+            const camasList = servicio.camas;
+
+            let ocupadas = 0;
+            camasList.forEach(c => {
+                if (estadoCamas[c] && estadoCamas[c].ocupada) ocupadas++;
+            });
+            dom.totalCamas.textContent = camasList.length;
+            dom.ocupadasCount.textContent = ocupadas;
+            dom.disponiblesCount.textContent = camasList.length - ocupadas;
+
+            const container = dom.camasContainer;
+            container.innerHTML = '';
+            if (camasList.length === 0) {
+                container.innerHTML = '<p style="color: #6c7a8d;">Este servicio no tiene camas definidas.</p>';
+                return;
+            }
+
+            const confirmado = servicioEstaConfirmado(servicioId);
+
+            // Crear grid
+            const grid = document.createElement('div');
+            grid.className = 'camas-grid';
+
+            camasList.forEach(camaNombre => {
+                const estado = estadoCamas[camaNombre] || { ocupada: false, paciente: '' };
+                const div = document.createElement('div');
+                div.className = 'cama-item';
+
+                // Nombre de la cama
+                const nombreSpan = document.createElement('div');
+                nombreSpan.className = 'cama-nombre';
+                nombreSpan.textContent = camaNombre;
+                div.appendChild(nombreSpan);
+
+                // Estado (radio buttons)
+                const estadoDiv = document.createElement('div');
+                estadoDiv.className = 'cama-estado';
+                
+                // Crear radios con IDs únicos
+                const radioDisponible = document.createElement('input');
+                radioDisponible.type = 'radio';
+                radioDisponible.name = `estado_${camaNombre}`;
+                radioDisponible.value = 'disponible';
+                radioDisponible.checked = !estado.ocupada;
+                radioDisponible.disabled = confirmado;
+                
+                const labelDisponible = document.createElement('label');
+                labelDisponible.appendChild(radioDisponible);
+                labelDisponible.appendChild(document.createTextNode(' Disponible'));
+                
+                const radioOcupada = document.createElement('input');
+                radioOcupada.type = 'radio';
+                radioOcupada.name = `estado_${camaNombre}`;
+                radioOcupada.value = 'ocupada';
+                radioOcupada.checked = estado.ocupada;
+                radioOcupada.disabled = confirmado;
+                
+                const labelOcupada = document.createElement('label');
+                labelOcupada.appendChild(radioOcupada);
+                labelOcupada.appendChild(document.createTextNode(' Ocupada'));
+                
+                estadoDiv.appendChild(labelDisponible);
+                estadoDiv.appendChild(labelOcupada);
+                div.appendChild(estadoDiv);
+
+                // Campo paciente
+                const pacienteDiv = document.createElement('div');
+                pacienteDiv.className = 'cama-paciente';
+                const inputPaciente = document.createElement('input');
+                inputPaciente.type = 'text';
+                inputPaciente.placeholder = 'Nombre del paciente';
+                inputPaciente.value = estado.paciente || '';
+                inputPaciente.disabled = confirmado || !estado.ocupada;
+                pacienteDiv.appendChild(inputPaciente);
+                div.appendChild(pacienteDiv);
+
+                // Guardar referencia al input en el div para acceder fácilmente
+                div._inputPaciente = inputPaciente;
+                div._camaNombre = camaNombre;
+
+                // Eventos para los radios
+                if (!confirmado) {
+                    radioDisponible.addEventListener('change', function() {
+                        if (this.checked) {
+                            // Marcar como disponible
+                            const camaKey = div._camaNombre;
+                            if (!estadoActual.camas[servicioId]) estadoActual.camas[servicioId] = {};
+                            if (!estadoActual.camas[servicioId][camaKey]) estadoActual.camas[servicioId][camaKey] = { ocupada: false, paciente: '' };
+                            estadoActual.camas[servicioId][camaKey].ocupada = false;
+                            estadoActual.camas[servicioId][camaKey].paciente = '';
+                            inputPaciente.value = '';
+                            inputPaciente.disabled = true;
+                            estadoActual.sincronizado = false;
+                            actualizarResumen(servicioId);
+                            actualizarProgreso();
+                            guardarEstado();
+                        }
+                    });
+
+                    radioOcupada.addEventListener('change', function() {
+                        if (this.checked) {
+                            // Marcar como ocupada
+                            const camaKey = div._camaNombre;
+                            if (!estadoActual.camas[servicioId]) estadoActual.camas[servicioId] = {};
+                            if (!estadoActual.camas[servicioId][camaKey]) estadoActual.camas[servicioId][camaKey] = { ocupada: false, paciente: '' };
+                            estadoActual.camas[servicioId][camaKey].ocupada = true;
+                            inputPaciente.disabled = false;
+                            inputPaciente.focus();
+                            estadoActual.sincronizado = false;
+                            actualizarResumen(servicioId);
+                            actualizarProgreso();
+                            guardarEstado();
+                        }
+                    });
+
+                    // Evento para guardar nombre del paciente
+                    inputPaciente.addEventListener('input', function() {
+                        const camaKey = div._camaNombre;
+                        if (estadoActual.camas[servicioId] && estadoActual.camas[servicioId][camaKey]) {
+                            estadoActual.camas[servicioId][camaKey].paciente = this.value;
+                            estadoActual.sincronizado = false;
+                            guardarEstado();
+                        }
+                    });
+                }
+
+                grid.appendChild(div);
+            });
+
+            container.appendChild(grid);
+            actualizarEstadoServicioActual();
+            actualizarProgreso();
+        }
+
+        function actualizarResumen(servicioId) {
+            const servicio = SERVICIOS.find(s => s.id === servicioId);
+            if (!servicio) return;
+            const estadoCamas = obtenerEstadoCamas(servicioId);
+            let ocupadas = 0;
+            servicio.camas.forEach(c => {
+                if (estadoCamas[c] && estadoCamas[c].ocupada) ocupadas++;
+            });
+            dom.totalCamas.textContent = servicio.camas.length;
+            dom.ocupadasCount.textContent = ocupadas;
+            dom.disponiblesCount.textContent = servicio.camas.length - ocupadas;
+        }
+
+        // ===== FUNCIONES DE CONFIRMACIÓN =====
+        function confirmarServicio(servicioId) {
+            if (servicioEstaConfirmado(servicioId)) {
+                mostrarMensaje('⚠️ Este servicio ya estaba confirmado.', 'warning');
+                return;
+            }
+
+            const servicio = SERVICIOS.find(s => s.id === servicioId);
+            if (!servicio) return;
+
+            const estadoCamas = obtenerEstadoCamas(servicioId);
+            let todasDefinidas = true;
+            servicio.camas.forEach(cama => {
+                if (!estadoCamas[cama]) {
+                    todasDefinidas = false;
+                }
+            });
+
+            if (!todasDefinidas) {
+                mostrarMensaje('⚠️ No todas las camas tienen estado definido. Revisa todas las camas.', 'error');
+                return;
+            }
+
+            let camasSinNombre = [];
+            servicio.camas.forEach(cama => {
+                if (estadoCamas[cama] && estadoCamas[cama].ocupada && !estadoCamas[cama].paciente.trim()) {
+                    camasSinNombre.push(cama);
+                }
+            });
+
+            if (camasSinNombre.length > 0) {
+                mostrarMensaje(`⚠️ Camas ocupadas sin nombre: ${camasSinNombre.slice(0, 3).join(', ')}${camasSinNombre.length > 3 ? '...' : ''}`, 'error');
+                return;
+            }
+
+            if (!confirm(`¿Confirmar el servicio "${servicio.nombre}"? Una vez confirmado no podrás modificarlo.`)) {
+                return;
+            }
+
+            estadoActual.confirmados[servicioId] = true;
+            estadoActual.sincronizado = false;
+            guardarEstado();
+            cargarServicio(servicioId);
+            mostrarMensaje(`✅ Servicio "${servicio.nombre}" confirmado correctamente.`, 'success');
+        }
+
+        function confirmarTodo() {
+            let pendientes = [];
+            SERVICIOS.forEach(serv => {
+                if (!servicioEstaConfirmado(serv.id)) {
+                    pendientes.push(serv.nombre);
+                }
+            });
+
+            if (pendientes.length === 0) {
+                mostrarMensaje('🎉 ¡Todos los servicios ya están confirmados!', 'success');
+                return;
+            }
+
+            if (!confirm(`¿Confirmar TODOS los servicios pendientes?\n\nPendientes: ${pendientes.join('\n')}\n\nEsta acción no se puede deshacer.`)) {
+                return;
+            }
+
+            SERVICIOS.forEach(serv => {
+                if (!servicioEstaConfirmado(serv.id) && servicioTieneDatos(serv.id)) {
+                    estadoActual.confirmados[serv.id] = true;
+                }
+            });
+
+            estadoActual.sincronizado = false;
+            guardarEstado();
+            cargarServicio(estadoActual.servicioSeleccionado);
+            mostrarMensaje('✅ Todos los servicios con datos han sido confirmados.', 'success');
+        }
+
+        function limpiarTodo() {
+            if (!confirm('¿Estás seguro de limpiar TODOS los datos? Se perderá todo el progreso.')) return;
+            estadoActual.camas = {};
+            estadoActual.confirmados = {};
+            estadoActual.sincronizado = false;
+            localStorage.removeItem('verificacionCamas');
+            cargarServicio(estadoActual.servicioSeleccionado);
+            dom.responsable.value = '';
+            dom.fecha.value = new Date().toISOString().split('T')[0];
+            dom.turno.value = 'Mañana';
+            mostrarMensaje('🗑️ Todos los datos han sido limpiados.', 'success');
+        }
+
+        // ===== EXPORTACIÓN A EXCEL =====
+        function exportarAExcel() {
+            const responsable = dom.responsable.value.trim();
+            if (!responsable) {
+                mostrarMensaje('Por favor, ingresa el nombre del responsable antes de exportar.', 'error');
+                return;
+            }
+            const fecha = dom.fecha.value;
+            if (!fecha) {
+                mostrarMensaje('Por favor, selecciona una fecha antes de exportar.', 'error');
+                return;
+            }
+            const turno = dom.turno.value;
+
+            let datosExcel = [];
+            datosExcel.push([
+                'Responsable', 'Fecha', 'Turno', 'Servicio', 'Cama',
+                'Disponibilidad', 'Ocupación', 'Nombre del Paciente', 'Estado del Servicio'
+            ]);
+
+            SERVICIOS.forEach(servicio => {
+                const estadoCamas = obtenerEstadoCamas(servicio.id);
+                const confirmado = servicioEstaConfirmado(servicio.id);
+                servicio.camas.forEach(cama => {
+                    const estado = estadoCamas[cama] || { ocupada: false, paciente: '' };
+                    datosExcel.push([
+                        responsable, fecha, turno, servicio.nombre, cama,
+                        estado.ocupada ? 'Ocupada' : 'Disponible',
+                        estado.ocupada ? 'Sí' : 'No',
+                        estado.ocupada ? estado.paciente || '' : '',
+                        confirmado ? 'Confirmado' : (servicioTieneDatos(servicio.id) ? 'En progreso' : 'Pendiente')
+                    ]);
+                });
+            });
+
+            let csvContent = datosExcel.map(row => 
+                row.map(cell => {
+                    if (typeof cell === 'string' && (cell.includes(',') || cell.includes('"') || cell.includes('\n'))) {
+                        return `"${cell.replace(/"/g, '""')}"`;
+                    }
+                    return cell;
+                }).join(',')
+            ).join('\n');
+
+            const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
+            const fileName = `Verificacion_Camas_${fecha}_${turno}_${responsable.replace(/\s/g, '_')}.csv`;
+            link.setAttribute('download', fileName);
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            mostrarMensaje(`✅ Excel exportado correctamente: ${fileName}`, 'success');
+        }
+
+        // ===== FUNCIONES DE SINCRONIZACIÓN =====
+        function actualizarEstadoSync() {
+            if (estadoActual.sincronizado) {
+                dom.syncStatus.textContent = '✅ Sincronizado';
+                dom.syncStatus.className = 'sincronizado';
+            } else {
+                dom.syncStatus.textContent = '⚠️ Pendiente de sincronizar';
+                dom.syncStatus.className = 'no-sincronizado';
+            }
+            if (estadoActual.ultimaSincronizacion) {
+                const fecha = new Date(estadoActual.ultimaSincronizacion);
+                dom.lastSync.textContent = `Última sincronización: ${fecha.toLocaleString()}`;
+            }
+        }
+
+        function sincronizar() {
+            const datos = localStorage.getItem('verificacionCamas');
+            if (!datos) {
+                mostrarMensaje('No hay datos para sincronizar.', 'warning');
+                return;
+            }
+
+            if (!navigator.onLine) {
+                mostrarMensaje('⚠️ Sin conexión a internet. Los datos se guardarán localmente.', 'error');
+                return;
+            }
+
+            dom.btnSync.disabled = true;
+            dom.btnSync.textContent = '⏳ Sincronizando...';
+
+            // Simulación de envío
+            setTimeout(() => {
+                try {
+                    // Aquí iría tu fetch real
+                    estadoActual.sincronizado = true;
+                    estadoActual.ultimaSincronizacion = Date.now();
+                    guardarEstado();
+                    
+                    dom.btnSync.disabled = false;
+                    dom.btnSync.textContent = '🔄 Sincronizar';
+                    mostrarMensaje('✅ Datos sincronizados correctamente con el servidor.', 'success');
+                    actualizarEstadoSync();
+                } catch (error) {
+                    dom.btnSync.disabled = false;
+                    dom.btnSync.textContent = '🔄 Sincronizar';
+                    mostrarMensaje('❌ Error al sincronizar: ' + error.message, 'error');
+                }
+            }, 1500);
+        }
+
+        // ===== FUNCIÓN MENSAJE =====
+        function mostrarMensaje(texto, tipo = 'success') {
+            const el = dom.mensaje;
+            el.textContent = texto;
+            el.className = tipo === 'error' ? 'error' : tipo === 'warning' ? 'warning' : '';
+            el.style.display = 'block';
+            clearTimeout(el._timeout);
+            el._timeout = setTimeout(() => {
+                el.style.display = 'none';
+            }, 6000);
+        }
+
+        // --------------------------------------------------------------
+        // 4. INICIALIZACIÓN Y EVENTOS
+        // --------------------------------------------------------------
+        function init() {
+            cargarEstadoGuardado();
+            
+            const hoy = new Date().toISOString().split('T')[0];
+            dom.fecha.value = hoy;
+
+            // Estado de conexión
+            function actualizarConexion() {
+                if (navigator.onLine) {
+                    dom.statusIndicator.textContent = '📶 Conectado';
+                    dom.statusIndicator.className = 'status-online';
+                } else {
+                    dom.statusIndicator.textContent = '📴 Sin conexión';
+                    dom.statusIndicator.className = 'status-offline';
+                }
+            }
+            actualizarConexion();
+            window.addEventListener('online', actualizarConexion);
+            window.addEventListener('offline', actualizarConexion);
+
+            renderizarBotonesServicios();
+            cargarServicio(estadoActual.servicioSeleccionado);
+            actualizarEstadoSync();
+
+            // Eventos
+            dom.btnCargar.addEventListener('click', function() {
+                cargarServicio(estadoActual.servicioSeleccionado);
+            });
+
+            dom.btnLimpiar.addEventListener('click', limpiarTodo);
+            dom.btnConfirmarServicio.addEventListener('click', function() {
+                confirmarServicio(estadoActual.servicioSeleccionado);
+            });
+            dom.btnConfirmarTodo.addEventListener('click', confirmarTodo);
+            dom.btnExportarExcel.addEventListener('click', exportarAExcel);
+            dom.btnSync.addEventListener('click', sincronizar);
+
+            window.addEventListener('online', function() {
+                if (!estadoActual.sincronizado) {
+                    mostrarMensaje('📶 Conexión restablecida. Sincroniza tus datos.', 'warning');
+                }
+            });
+        }
+
+        init();
+
+    })();
+</script>
+
+</body>
+</html>
