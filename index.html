@@ -3,37 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="mobile-web-app-capable" content="yes">
-    <title>Verificación de Camas</title>
+    <title>Verificación de Camas - Hospital</title>
     <style>
         /* --- Estilos Generales --- */
         * {
             box-sizing: border-box;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            padding: 0;
         }
         body {
             background: #f4f7fc;
             margin: 0;
-            padding: 10px;
-            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
         }
         .container {
             max-width: 1300px;
             width: 100%;
-            margin: 0 auto;
             background: white;
             border-radius: 16px;
             box-shadow: 0 8px 20px rgba(0,0,0,0.1);
-            padding: 15px 15px 20px;
+            padding: 25px 30px;
         }
         h1 {
             color: #1a3b5d;
             border-bottom: 3px solid #2a7de1;
             padding-bottom: 10px;
-            font-size: 1.4rem;
+            margin-top: 0;
             display: flex;
             align-items: center;
             gap: 10px;
@@ -44,43 +40,6 @@
             font-weight: normal;
             color: #555;
             margin-left: auto;
-        }
-        .status-bar {
-            background: #eef3fa;
-            padding: 8px 12px;
-            border-radius: 8px;
-            margin-bottom: 12px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 8px;
-            font-size: 0.85rem;
-        }
-        .status-online {
-            color: #27ae60;
-            font-weight: 600;
-        }
-        .status-offline {
-            color: #c0392b;
-            font-weight: 600;
-        }
-        .sync-btn {
-            background: #2a7de1;
-            color: white;
-            border: none;
-            padding: 5px 14px;
-            border-radius: 6px;
-            font-weight: 600;
-            cursor: pointer;
-            font-size: 0.8rem;
-        }
-        .sync-btn:hover {
-            background: #1a5fb0;
-        }
-        .sync-btn:disabled {
-            background: #95a5a6;
-            cursor: not-allowed;
         }
         .form-grid {
             display: grid;
@@ -131,9 +90,6 @@
             background: #0d4a8c;
             transform: scale(1.02);
         }
-        .btn-primary:active {
-            transform: scale(0.97);
-        }
         .btn-secondary {
             background: #6c7a8d;
             color: white;
@@ -148,7 +104,7 @@
             background: #4b5b6e;
         }
         .btn-success {
-            background: #27ae60;
+            background: #1e8e3e;
             color: white;
             border: none;
             padding: 8px 16px;
@@ -158,11 +114,8 @@
             transition: 0.2s;
         }
         .btn-success:hover {
-            background: #1e8449;
+            background: #15722f;
             transform: scale(1.02);
-        }
-        .btn-success:active {
-            transform: scale(0.97);
         }
         .btn-excel {
             background: #217346;
@@ -178,9 +131,6 @@
         .btn-excel:hover {
             background: #165a33;
             transform: scale(1.02);
-        }
-        .btn-excel:active {
-            transform: scale(0.97);
         }
         .btn-danger {
             background: #c0392b;
@@ -214,19 +164,15 @@
             background: #8e44ad;
             color: white;
             border: none;
-            padding: 6px 14px;
-            border-radius: 6px;
+            padding: 8px 16px;
+            border-radius: 8px;
             font-weight: 600;
             cursor: pointer;
-            font-size: 0.8rem;
             transition: 0.2s;
         }
         .btn-add:hover {
             background: #7d3c98;
             transform: scale(1.02);
-        }
-        .btn-add:active {
-            transform: scale(0.97);
         }
         .service-selector {
             display: flex;
@@ -455,16 +401,6 @@
             background: #95a5a6;
             color: white;
         }
-        .last-sync {
-            font-size: 0.7rem;
-            color: #6c7a8d;
-        }
-        .sincronizado {
-            color: #27ae60;
-        }
-        .no-sincronizado {
-            color: #c0392b;
-        }
         .agregar-cama {
             margin: 10px 0 15px 0;
             display: flex;
@@ -507,20 +443,8 @@
 <div class="container" id="app">
     <h1>
         🏥 Verificación de Camas
-        <small>Offline</small>
+        <small>Hospital General</small>
     </h1>
-
-    <!-- Barra de estado -->
-    <div class="status-bar">
-        <div>
-            <span id="statusIndicator">📶 Conectado</span>
-            <span class="last-sync" id="lastSync">Última sincronización: --</span>
-        </div>
-        <div>
-            <span id="syncStatus" class="sincronizado">✅ Sincronizado</span>
-            <button class="sync-btn" id="btnSync">🔄 Sincronizar</button>
-        </div>
-    </div>
 
     <!-- Datos del seguimiento -->
     <div class="form-grid">
@@ -572,7 +496,7 @@
         <p style="color: #6c7a8d; text-align: center; padding: 30px 0;">Selecciona un servicio y presiona "Cargar Servicio"</p>
     </div>
 
-    <!-- Agregar cama - NUEVO -->
+    <!-- Agregar cama -->
     <div class="agregar-cama" id="agregarCamaSection" style="display:none;">
         <label>➕ Agregar nueva cama:</label>
         <input type="text" id="nuevaCamaInput" placeholder="Ej: CAMA1, 301 - A, etc.">
@@ -593,13 +517,13 @@
 
     <!-- Mensaje de feedback -->
     <div id="mensaje"></div>
-    <footer>Los datos se guardan localmente. Sincroniza cuando tengas internet.</footer>
+    <footer>Los datos se guardan localmente. Confirma cada servicio al terminarlo.</footer>
 </div>
 
 <script>
     (function() {
         // --------------------------------------------------------------
-        // 1. DEFINICIÓN DE SERVICIOS Y CAMAS
+        // 1. DEFINICIÓN DE SERVICIOS Y CAMAS (BASE)
         // --------------------------------------------------------------
         const SERVICIOS_BASE = [
             { id: 1, nombre: "URGENCIAS Y CONSULTORIO ADULTOS", camas: generarCamas("EA", 1, 9).concat(generarCamas("OA", 1, 43)).concat(generarCamas("VO", 44, 140)).concat(generarCamas("VCP", 1, 59)) },
@@ -643,7 +567,7 @@
             ]}
         ];
 
-        // Variable para almacenar las camas dinámicas por servicio
+        // Guardar camas personalizadas (agregadas por el usuario)
         let camasPersonalizadas = {};
 
         function generarCamas(prefijo, desde, hasta) {
@@ -654,11 +578,11 @@
             return arr;
         }
 
-        // Obtener lista completa de camas para un servicio (base + personalizadas)
+        // Obtener todas las camas de un servicio (base + personalizadas)
         function getCamasServicio(servicioId) {
-            const servicioBase = SERVICIOS_BASE.find(s => s.id === servicioId);
-            if (!servicioBase) return [];
-            const base = servicioBase.camas || [];
+            const servicio = SERVICIOS_BASE.find(s => s.id === servicioId);
+            if (!servicio) return [];
+            const base = servicio.camas || [];
             const personalizadas = camasPersonalizadas[servicioId] || [];
             return [...base, ...personalizadas];
         }
@@ -669,9 +593,7 @@
         let estadoActual = {
             servicioSeleccionado: 1,
             camas: {}, // { servicioId: { cama: { ocupada: false, paciente: '' } } }
-            confirmados: {},
-            sincronizado: true,
-            ultimaSincronizacion: null
+            confirmados: {} // { servicioId: true/false }
         };
 
         // Cargar estado guardado
@@ -682,8 +604,6 @@
                     const data = JSON.parse(guardado);
                     estadoActual.camas = data.camas || {};
                     estadoActual.confirmados = data.confirmados || {};
-                    estadoActual.ultimaSincronizacion = data.ultimaSincronizacion || null;
-                    estadoActual.sincronizado = data.sincronizado !== undefined ? data.sincronizado : true;
                     camasPersonalizadas = data.camasPersonalizadas || {};
                 } catch (e) {
                     console.error('Error al cargar datos guardados:', e);
@@ -695,11 +615,8 @@
             localStorage.setItem('verificacionCamas', JSON.stringify({
                 camas: estadoActual.camas,
                 confirmados: estadoActual.confirmados,
-                ultimaSincronizacion: estadoActual.ultimaSincronizacion,
-                sincronizado: estadoActual.sincronizado,
                 camasPersonalizadas: camasPersonalizadas
             }));
-            actualizarEstadoSync();
         }
 
         // Referencias DOM
@@ -719,7 +636,6 @@
             btnConfirmarServicio: document.getElementById('btnConfirmarServicio'),
             btnConfirmarTodo: document.getElementById('btnConfirmarTodo'),
             btnExportarExcel: document.getElementById('btnExportarExcel'),
-            btnSync: document.getElementById('btnSync'),
             btnAgregarCama: document.getElementById('btnAgregarCama'),
             nuevaCamaInput: document.getElementById('nuevaCamaInput'),
             agregarCamaSection: document.getElementById('agregarCamaSection'),
@@ -727,9 +643,6 @@
             totalServicios: document.getElementById('totalServicios'),
             porcentajeProgreso: document.getElementById('porcentajeProgreso'),
             estadoServicio: document.getElementById('estadoServicio'),
-            statusIndicator: document.getElementById('statusIndicator'),
-            lastSync: document.getElementById('lastSync'),
-            syncStatus: document.getElementById('syncStatus')
         };
 
         // --------------------------------------------------------------
@@ -748,24 +661,18 @@
         function obtenerEstadoCamas(servicioId) {
             if (!estadoActual.camas[servicioId]) {
                 estadoActual.camas[servicioId] = inicializarCamas(servicioId);
-                estadoActual.sincronizado = false;
                 guardarEstado();
-            } else {
-                // Verificar si hay camas nuevas que no están en el estado
-                const camasList = getCamasServicio(servicioId);
-                const estadoActualCamas = estadoActual.camas[servicioId];
-                let cambio = false;
-                camasList.forEach(cama => {
-                    if (!estadoActualCamas[cama]) {
-                        estadoActualCamas[cama] = { ocupada: false, paciente: '' };
-                        cambio = true;
-                    }
-                });
-                if (cambio) {
-                    estadoActual.sincronizado = false;
-                    guardarEstado();
-                }
             }
+            const camasList = getCamasServicio(servicioId);
+            const estadoCamas = estadoActual.camas[servicioId];
+            let cambio = false;
+            camasList.forEach(cama => {
+                if (!estadoCamas[cama]) {
+                    estadoCamas[cama] = { ocupada: false, paciente: '' };
+                    cambio = true;
+                }
+            });
+            if (cambio) guardarEstado();
             return estadoActual.camas[servicioId];
         }
 
@@ -853,7 +760,7 @@
             actualizarBotonesServicios();
         }
 
-        // ===== FUNCIÓN CARGAR SERVICIO =====
+        // ===== FUNCIÓN CARGAR SERVICIO - CORREGIDA =====
         function cargarServicio(servicioId) {
             const servicio = SERVICIOS_BASE.find(s => s.id === servicioId);
             if (!servicio) return;
@@ -869,7 +776,7 @@
 
             const estadoCamas = obtenerEstadoCamas(servicioId);
             const camasList = getCamasServicio(servicioId);
-            const camasPersonalizadasList = camasPersonalizadas[servicioId] || [];
+            const personalizadas = camasPersonalizadas[servicioId] || [];
 
             let ocupadas = 0;
             camasList.forEach(c => {
@@ -893,59 +800,68 @@
             grid.className = 'camas-grid';
 
             camasList.forEach(camaNombre => {
-                const esNueva = camasPersonalizadasList.includes(camaNombre);
+                const esNueva = personalizadas.includes(camaNombre);
                 const estado = estadoCamas[camaNombre] || { ocupada: false, paciente: '' };
                 const div = document.createElement('div');
                 div.className = 'cama-item' + (esNueva ? ' nueva' : '');
 
-                // Botón eliminar (solo para camas nuevas)
-                const btnEliminar = document.createElement('button');
-                btnEliminar.className = 'cama-eliminar';
-                btnEliminar.textContent = '×';
-                btnEliminar.title = 'Eliminar esta cama';
-                btnEliminar.addEventListener('click', function(e) {
-                    e.stopPropagation();
-                    eliminarCama(servicioId, camaNombre);
-                });
-                div.appendChild(btnEliminar);
+                // Botón eliminar (solo para camas nuevas y no confirmadas)
+                if (esNueva && !confirmado) {
+                    const btnEliminar = document.createElement('button');
+                    btnEliminar.className = 'cama-eliminar';
+                    btnEliminar.textContent = '×';
+                    btnEliminar.title = 'Eliminar esta cama';
+                    btnEliminar.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        eliminarCama(servicioId, camaNombre);
+                    });
+                    div.appendChild(btnEliminar);
+                }
 
-                // Nombre de la cama
                 const nombreSpan = document.createElement('div');
                 nombreSpan.className = 'cama-nombre';
                 nombreSpan.textContent = camaNombre;
                 div.appendChild(nombreSpan);
 
-                // Estado (radio buttons)
+                // Crear estado con ID únicos para asociar el input del paciente
                 const estadoDiv = document.createElement('div');
                 estadoDiv.className = 'cama-estado';
                 
-                const radioDisponible = document.createElement('input');
-                radioDisponible.type = 'radio';
-                radioDisponible.name = `estado_${servicioId}_${camaNombre}`;
-                radioDisponible.value = 'disponible';
-                radioDisponible.checked = !estado.ocupada;
-                radioDisponible.disabled = confirmado;
+                const radioId = `radio_${servicioId}_${camaNombre.replace(/[^a-zA-Z0-9]/g, '_')}`;
                 
-                const labelDisponible = document.createElement('label');
-                labelDisponible.appendChild(radioDisponible);
-                labelDisponible.appendChild(document.createTextNode(' Disponible'));
+                // Radio Disponible
+                const rDisp = document.createElement('input');
+                rDisp.type = 'radio';
+                rDisp.name = `estado_${servicioId}_${camaNombre}`;
+                rDisp.value = 'disponible';
+                rDisp.checked = !estado.ocupada;
+                rDisp.disabled = confirmado;
+                rDisp.id = radioId + '_disp';
                 
-                const radioOcupada = document.createElement('input');
-                radioOcupada.type = 'radio';
-                radioOcupada.name = `estado_${servicioId}_${camaNombre}`;
-                radioOcupada.value = 'ocupada';
-                radioOcupada.checked = estado.ocupada;
-                radioOcupada.disabled = confirmado;
+                const lDisp = document.createElement('label');
+                lDisp.htmlFor = radioId + '_disp';
+                lDisp.appendChild(rDisp);
+                lDisp.appendChild(document.createTextNode(' Disponible'));
                 
-                const labelOcupada = document.createElement('label');
-                labelOcupada.appendChild(radioOcupada);
-                labelOcupada.appendChild(document.createTextNode(' Ocupada'));
+                // Radio Ocupada
+                const rOcup = document.createElement('input');
+                rOcup.type = 'radio';
+                rOcup.name = `estado_${servicioId}_${camaNombre}`;
+                rOcup.value = 'ocupada';
+                rOcup.checked = estado.ocupada;
+                rOcup.disabled = confirmado;
+                rOcup.id = radioId + '_ocup';
                 
-                estadoDiv.appendChild(labelDisponible);
-                estadoDiv.appendChild(labelOcupada);
+                const lOcup = document.createElement('label');
+                lOcup.htmlFor = radioId + '_ocup';
+                lOcup.appendChild(rOcup);
+                lOcup.appendChild(document.createTextNode(' Ocupada'));
+                
+                estadoDiv.appendChild(lDisp);
+                estadoDiv.appendChild(lOcup);
                 div.appendChild(estadoDiv);
 
-                // Campo documento del paciente (cambiado de "Nombre" a "Documento")
+                // Campo documento del paciente
                 const pacienteDiv = document.createElement('div');
                 pacienteDiv.className = 'cama-paciente';
                 const inputPaciente = document.createElement('input');
@@ -953,17 +869,18 @@
                 inputPaciente.placeholder = 'Documento del paciente';
                 inputPaciente.value = estado.paciente || '';
                 inputPaciente.disabled = confirmado || !estado.ocupada;
+                inputPaciente.id = `doc_${servicioId}_${camaNombre.replace(/[^a-zA-Z0-9]/g, '_')}`;
                 pacienteDiv.appendChild(inputPaciente);
                 div.appendChild(pacienteDiv);
 
-                // Guardar referencias
+                // Guardar referencia al input en el div
                 div._inputPaciente = inputPaciente;
                 div._camaNombre = camaNombre;
                 div._servicioId = servicioId;
 
                 // Eventos para los radios
                 if (!confirmado) {
-                    radioDisponible.addEventListener('change', function() {
+                    rDisp.addEventListener('change', function() {
                         if (this.checked) {
                             const camaKey = div._camaNombre;
                             if (!estadoActual.camas[servicioId]) estadoActual.camas[servicioId] = {};
@@ -972,14 +889,13 @@
                             estadoActual.camas[servicioId][camaKey].paciente = '';
                             inputPaciente.value = '';
                             inputPaciente.disabled = true;
-                            estadoActual.sincronizado = false;
                             actualizarResumen(servicioId);
                             actualizarProgreso();
                             guardarEstado();
                         }
                     });
 
-                    radioOcupada.addEventListener('change', function() {
+                    rOcup.addEventListener('change', function() {
                         if (this.checked) {
                             const camaKey = div._camaNombre;
                             if (!estadoActual.camas[servicioId]) estadoActual.camas[servicioId] = {};
@@ -987,7 +903,6 @@
                             estadoActual.camas[servicioId][camaKey].ocupada = true;
                             inputPaciente.disabled = false;
                             inputPaciente.focus();
-                            estadoActual.sincronizado = false;
                             actualizarResumen(servicioId);
                             actualizarProgreso();
                             guardarEstado();
@@ -998,7 +913,6 @@
                         const camaKey = div._camaNombre;
                         if (estadoActual.camas[servicioId] && estadoActual.camas[servicioId][camaKey]) {
                             estadoActual.camas[servicioId][camaKey].paciente = this.value;
-                            estadoActual.sincronizado = false;
                             guardarEstado();
                         }
                     });
@@ -1026,7 +940,7 @@
             dom.disponiblesCount.textContent = camasList.length - ocupadas;
         }
 
-        // ===== FUNCIÓN PARA AGREGAR CAMA =====
+        // ===== FUNCIONES PARA AGREGAR Y ELIMINAR CAMAS =====
         function agregarCama() {
             const servicioId = estadoActual.servicioSeleccionado;
             
@@ -1041,25 +955,21 @@
                 return;
             }
 
-            // Verificar si ya existe
             const camasList = getCamasServicio(servicioId);
             if (camasList.includes(nombreCama)) {
                 mostrarMensaje(`⚠️ La cama "${nombreCama}" ya existe en este servicio.`, 'error');
                 return;
             }
 
-            // Agregar a la lista personalizada
             if (!camasPersonalizadas[servicioId]) {
                 camasPersonalizadas[servicioId] = [];
             }
             camasPersonalizadas[servicioId].push(nombreCama);
 
-            // Inicializar en el estado
             if (!estadoActual.camas[servicioId]) {
                 estadoActual.camas[servicioId] = {};
             }
             estadoActual.camas[servicioId][nombreCama] = { ocupada: false, paciente: '' };
-            estadoActual.sincronizado = false;
 
             dom.nuevaCamaInput.value = '';
             guardarEstado();
@@ -1067,7 +977,6 @@
             mostrarMensaje(`✅ Cama "${nombreCama}" agregada correctamente.`, 'success');
         }
 
-        // ===== FUNCIÓN PARA ELIMINAR CAMA =====
         function eliminarCama(servicioId, camaNombre) {
             if (servicioEstaConfirmado(servicioId)) {
                 mostrarMensaje('⚠️ No puedes eliminar camas de un servicio confirmado.', 'error');
@@ -1078,7 +987,6 @@
                 return;
             }
 
-            // Eliminar de la lista personalizada
             if (camasPersonalizadas[servicioId]) {
                 const index = camasPersonalizadas[servicioId].indexOf(camaNombre);
                 if (index > -1) {
@@ -1089,7 +997,6 @@
                 }
             }
 
-            // Eliminar del estado
             if (estadoActual.camas[servicioId]) {
                 delete estadoActual.camas[servicioId][camaNombre];
                 if (Object.keys(estadoActual.camas[servicioId]).length === 0) {
@@ -1097,7 +1004,6 @@
                 }
             }
 
-            estadoActual.sincronizado = false;
             guardarEstado();
             cargarServicio(servicioId);
             mostrarMensaje(`🗑️ Cama "${camaNombre}" eliminada.`, 'success');
@@ -1145,7 +1051,6 @@
             }
 
             estadoActual.confirmados[servicioId] = true;
-            estadoActual.sincronizado = false;
             guardarEstado();
             cargarServicio(servicioId);
             mostrarMensaje(`✅ Servicio "${servicio.nombre}" confirmado correctamente.`, 'success');
@@ -1174,7 +1079,6 @@
                 }
             });
 
-            estadoActual.sincronizado = false;
             guardarEstado();
             cargarServicio(estadoActual.servicioSeleccionado);
             mostrarMensaje('✅ Todos los servicios con datos han sido confirmados.', 'success');
@@ -1185,7 +1089,6 @@
             estadoActual.camas = {};
             estadoActual.confirmados = {};
             camasPersonalizadas = {};
-            estadoActual.sincronizado = false;
             localStorage.removeItem('verificacionCamas');
             cargarServicio(estadoActual.servicioSeleccionado);
             dom.responsable.value = '';
@@ -1210,8 +1113,15 @@
 
             let datosExcel = [];
             datosExcel.push([
-                'Responsable', 'Fecha', 'Turno', 'Servicio', 'Cama',
-                'Disponibilidad', 'Ocupación', 'Documento del Paciente', 'Estado del Servicio'
+                'Responsable',
+                'Fecha',
+                'Turno',
+                'Servicio',
+                'Cama',
+                'Disponibilidad',
+                'Ocupación',
+                'Documento del Paciente',
+                'Estado del Servicio'
             ]);
 
             SERVICIOS_BASE.forEach(servicio => {
@@ -1221,7 +1131,11 @@
                 camasList.forEach(cama => {
                     const estado = estadoCamas[cama] || { ocupada: false, paciente: '' };
                     datosExcel.push([
-                        responsable, fecha, turno, servicio.nombre, cama,
+                        responsable,
+                        fecha,
+                        turno,
+                        servicio.nombre,
+                        cama,
                         estado.ocupada ? 'Ocupada' : 'Disponible',
                         estado.ocupada ? 'Sí' : 'No',
                         estado.ocupada ? estado.paciente || '' : '',
@@ -1254,54 +1168,6 @@
             mostrarMensaje(`✅ Excel exportado correctamente: ${fileName}`, 'success');
         }
 
-        // ===== FUNCIONES DE SINCRONIZACIÓN =====
-        function actualizarEstadoSync() {
-            if (estadoActual.sincronizado) {
-                dom.syncStatus.textContent = '✅ Sincronizado';
-                dom.syncStatus.className = 'sincronizado';
-            } else {
-                dom.syncStatus.textContent = '⚠️ Pendiente de sincronizar';
-                dom.syncStatus.className = 'no-sincronizado';
-            }
-            if (estadoActual.ultimaSincronizacion) {
-                const fecha = new Date(estadoActual.ultimaSincronizacion);
-                dom.lastSync.textContent = `Última sincronización: ${fecha.toLocaleString()}`;
-            }
-        }
-
-        function sincronizar() {
-            const datos = localStorage.getItem('verificacionCamas');
-            if (!datos) {
-                mostrarMensaje('No hay datos para sincronizar.', 'warning');
-                return;
-            }
-
-            if (!navigator.onLine) {
-                mostrarMensaje('⚠️ Sin conexión a internet. Los datos se guardarán localmente.', 'error');
-                return;
-            }
-
-            dom.btnSync.disabled = true;
-            dom.btnSync.textContent = '⏳ Sincronizando...';
-
-            setTimeout(() => {
-                try {
-                    estadoActual.sincronizado = true;
-                    estadoActual.ultimaSincronizacion = Date.now();
-                    guardarEstado();
-                    
-                    dom.btnSync.disabled = false;
-                    dom.btnSync.textContent = '🔄 Sincronizar';
-                    mostrarMensaje('✅ Datos sincronizados correctamente.', 'success');
-                    actualizarEstadoSync();
-                } catch (error) {
-                    dom.btnSync.disabled = false;
-                    dom.btnSync.textContent = '🔄 Sincronizar';
-                    mostrarMensaje('❌ Error al sincronizar: ' + error.message, 'error');
-                }
-            }, 1500);
-        }
-
         // ===== FUNCIÓN MENSAJE =====
         function mostrarMensaje(texto, tipo = 'success') {
             const el = dom.mensaje;
@@ -1323,24 +1189,9 @@
             const hoy = new Date().toISOString().split('T')[0];
             dom.fecha.value = hoy;
 
-            function actualizarConexion() {
-                if (navigator.onLine) {
-                    dom.statusIndicator.textContent = '📶 Conectado';
-                    dom.statusIndicator.className = 'status-online';
-                } else {
-                    dom.statusIndicator.textContent = '📴 Sin conexión';
-                    dom.statusIndicator.className = 'status-offline';
-                }
-            }
-            actualizarConexion();
-            window.addEventListener('online', actualizarConexion);
-            window.addEventListener('offline', actualizarConexion);
-
             renderizarBotonesServicios();
             cargarServicio(estadoActual.servicioSeleccionado);
-            actualizarEstadoSync();
 
-            // Eventos
             dom.btnCargar.addEventListener('click', function() {
                 cargarServicio(estadoActual.servicioSeleccionado);
             });
@@ -1351,17 +1202,11 @@
             });
             dom.btnConfirmarTodo.addEventListener('click', confirmarTodo);
             dom.btnExportarExcel.addEventListener('click', exportarAExcel);
-            dom.btnSync.addEventListener('click', sincronizar);
             dom.btnAgregarCama.addEventListener('click', agregarCama);
+            
             dom.nuevaCamaInput.addEventListener('keypress', function(e) {
                 if (e.key === 'Enter') {
                     agregarCama();
-                }
-            });
-
-            window.addEventListener('online', function() {
-                if (!estadoActual.sincronizado) {
-                    mostrarMensaje('📶 Conexión restablecida. Sincroniza tus datos.', 'warning');
                 }
             });
         }
